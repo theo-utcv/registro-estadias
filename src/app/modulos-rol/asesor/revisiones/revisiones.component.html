@@ -1,0 +1,365 @@
+<div class="revisiones-container">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner [config]="welcomeConfig"></app-welcome-banner>
+
+  <div class="content-grid">
+    <!-- Lista de estadías pendientes -->
+    <div class="estadias-list">
+      <h2>Estadías en Revisión ({{ estadiasPendientes.length }})</h2>
+      
+      <div class="estadias-grid" *ngIf="!loading && estadiasPendientes.length > 0">
+        <div class="estadia-card" 
+             *ngFor="let estadia of estadiasPendientes"
+             [class.selected]="estadiaSeleccionada?.id === estadia.id"
+             (click)="seleccionarEstadia(estadia)">
+          <div class="estadia-header">
+            <h3>{{ estadia.nombre_programa_educativo || 'Estadía sin título' }}</h3>
+            <span class="status-badge en_revision">{{ estadia.estado === 'enviada' ? 'Enviada' : 'En Revisión' }}</span>
+          </div>
+          
+          <div class="estadia-info">
+            <p><strong>Alumno:</strong> {{ estadia.alumno_nombre }} {{ estadia.alumno_apellidos }}</p>
+            <p><strong>Matrícula:</strong> {{ estadia.alumno_matricula }}</p>
+            <p><strong>Carrera:</strong> {{ estadia.carrera_nombre }}</p>
+            <p><strong>Empresa:</strong> {{ estadia.empresa_nombre }}</p>
+            <p><strong>Programa:</strong> {{ estadia.nombre_programa_educativo }}</p>
+            <p><strong>Fecha de envío:</strong> {{ estadia.created_at | date:'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-estadias" *ngIf="!loading && estadiasPendientes.length === 0">
+        <div class="empty-state">
+          <i class="fas fa-check-circle"></i>
+          <h3>No hay revisiones pendientes</h3>
+          <p>Todas las estadías han sido revisadas.</p>
+        </div>
+      </div>
+
+      <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Cargando estadías...</p>
+      </div>
+    </div>
+
+    <!-- Modal de revisión -->
+    <div class="modal-overlay" *ngIf="estadiaSeleccionada" (click)="cancelarRevision()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Revisar Estadía</h2>
+          <button class="modal-close" (click)="cancelarRevision()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- 1. Datos Generales de la Empresa -->
+          <div class="info-section">
+            <div class="section-title">1. Datos Generales de la Empresa</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Fecha</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.fecha || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Razón Social</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.razon_social || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Domicilio</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.domicilio || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">C.P.</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.cp || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Municipio</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.municipio || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Estado</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.estado || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Teléfonos</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.telefonos || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Giro de Empresa</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.giro_empresa || '—' }}</span></span>
+              </div>
+              <div class="details-item" *ngIf="estadiaSeleccionada?.giro_empresa === 'Otro'">
+                <span class="details-label">Giro (Especifique)</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.giro_empresa_otro || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Tamaño de la Empresa</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.tamano_empresa || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Tipo de Empresa</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.tipo_empresa || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Nombre de la Empresa</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.empresa_nombre || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Descripción del Proyecto -->
+          <div class="info-section">
+            <div class="section-title">2. Descripción del Proyecto</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Programa Educativo</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.nombre_programa_educativo }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Alias</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.alias || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Área</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.area || '—' }}</span></span>
+              </div>
+              <div class="details-item full-row">
+                <span class="details-label">Descripción del Problema</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.descripcion_problematica }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Alcance del Proyecto (opcional) -->
+          <div class="info-section">
+            <div class="section-title">3. Alcance del Proyecto (opcional)</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Tipo de Alcance</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.tipo_alcance || '—' }}</span></span>
+              </div>
+              <div class="details-item full-row">
+                <span class="details-label">Descripción del Producto</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.descripcion_producto || '—' }}</span></span>
+              </div>
+              <div class="details-item full-row">
+                <span class="details-label">Línea de Investigación</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.linea_investigacion || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Datos del Asesor Industrial -->
+          <div class="info-section">
+            <div class="section-title">4. Datos del Asesor Industrial</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Nombre</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.nombre_asesor_industrial }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Cargo</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.cargo_asesor_industrial || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Teléfono</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.telefono_asesor_industrial || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Email</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.email_asesor_industrial || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Compromisos del Alumno -->
+          <div class="info-section">
+            <div class="section-title">5. Compromisos del Alumno</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Nombre del Alumno</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.alumno_nombre }} {{ estadiaSeleccionada.alumno_apellidos }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Matrícula</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.alumno_matricula }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Carrera</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.carrera_nombre }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Opción de Estadía</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.opcion_estadia || '—' }}</span></span>
+              </div>
+              <div class="details-item full-row">
+                <span class="details-label">Horario del Alumno</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.horario_trabajo_alumno || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Fecha de Inicio de Estadía</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.fecha_inicio_estadia | date:'dd/MM/yyyy' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Fecha de Término de Estadía</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.fecha_termino_estadia | date:'dd/MM/yyyy' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Datos del Asesor Académico -->
+          <div class="info-section">
+            <div class="section-title">6. Datos del Asesor Académico</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Nombre</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.nombre_asesor_academico || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Área de Adscripción</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.area_adscripcion || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Cargo</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.cargo_asesor_academico || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Teléfono</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.telefono_asesor_academico || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Email</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.email_asesor_academico || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Fecha Evaluación Parcial</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.fecha_evaluacion_parcial ? (estadiaSeleccionada.fecha_evaluacion_parcial | date:'dd/MM/yyyy') : '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Fecha Evaluación Final</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.fecha_evaluacion_final ? (estadiaSeleccionada.fecha_evaluacion_final | date:'dd/MM/yyyy') : '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Forma Seguimiento Alumno</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.forma_seguimiento_alumno || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Días y Horarios de Comunicación</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.dias_horarios_comunicacion || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Forma Comunicación Asesor Industrial</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.forma_comunicacion_asesor_industrial || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Días y Horarios con Asesor Industrial</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.dias_horarios_comunicacion_asesor_industrial || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Firmas -->
+          <div class="info-section">
+            <div class="section-title">7. Firmas</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">Alumno</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.firma_alumno || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Asesor Industrial</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.firma_asesor_industrial || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Asesor Académico</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.firma_asesor_academico || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Jefe de Programa Educativo</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.firma_jefe_programa_educativo || '—' }}</span></span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Jefe Depto. Prácticas y Estadías</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.firma_jefe_departamento_practicas_estadias || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Observaciones -->
+          <div class="info-section">
+            <div class="section-title">8. Observaciones</div>
+            <div class="details-grid">
+              <div class="details-item full-row">
+                <span class="details-label">Observaciones Generales</span>
+                <span class="details-value"><span class="value-box">{{ estadiaSeleccionada.observaciones_generales || '—' }}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Documentos -->
+          <div class="info-section">
+            <div class="section-title">9. Documentos</div>
+            <div class="details-grid">
+              <div class="details-item">
+                <span class="details-label">INE del Padre/Tutor</span>
+                <span class="details-value">
+                  <span class="value-box">{{ estadiaSeleccionada.ine_padre_tutor || 'No disponible' }}</span>
+                </span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">NSS (Activación)</span>
+                <span class="details-value">
+                  <span class="value-box">{{ estadiaSeleccionada.nss_activacion || 'No disponible' }}</span>
+                </span>
+              </div>
+              <div class="details-item">
+                <span class="details-label">Otros Documentos</span>
+                <span class="details-value">
+                  <span class="value-box">{{ estadiaSeleccionada.otros_documentos || 'No disponible' }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="revision-form">
+            <div class="form-group">
+              <label for="decision">Decisión:</label>
+              <select id="decision" [(ngModel)]="decision" class="form-control">
+                <option value="aprobado">Aprobar</option>
+                <option value="rechazado">Rechazar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="comentarios">Comentarios:</label>
+              <textarea id="comentarios" 
+                        [(ngModel)]="comentarios" 
+                        class="form-control" 
+                        rows="4" 
+                        placeholder="Escribe tus comentarios sobre la estadía..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-secondary" (click)="cancelarRevision()">
+            Cancelar
+          </button>
+          <button class="btn-primary" (click)="revisarEstadia()">
+            {{ decision === 'aprobado' ? 'Aprobar' : 'Rechazar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay estadía seleccionada -->
+    <div class="no-selection" *ngIf="!estadiaSeleccionada && !loading">
+      <div class="empty-state">
+        <i class="fas fa-clipboard-check"></i>
+        <h3>Selecciona una estadía para revisar</h3>
+        <p>Haz clic en una estadía de la lista para ver los detalles y comenzar la revisión.</p>
+      </div>
+    </div>
+  </div>
+</div> 

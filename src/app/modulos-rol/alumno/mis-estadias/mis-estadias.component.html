@@ -1,0 +1,425 @@
+<div class="mis-estadias-page-wrapper">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner 
+    [config]="welcomeConfig">
+  </app-welcome-banner>
+
+  <div class="mis-estadias-container">
+
+    <div *ngIf="estadias.length === 0" class="no-estadias-message">
+      <p>Aún no tienes estadías registradas.</p>
+      <p>¡Ve al formulario de registro para añadir una!</p>
+    </div>
+
+    <div *ngIf="estadias.length > 0" class="estadias-grid">
+      <div *ngFor="let estadia of estadias; let i = index" class="estadia-card">
+        <h2 class="card-title">{{ estadia.nombreEmpresa }}</h2>
+        <p class="card-year">Año de Registro: {{ getYear(estadia.fecha) }}</p>
+        
+        <div class="card-actions">
+          <button class="details-button" type="button" (click)="viewDetails(estadia)">
+            Ver Detalles
+          </button>
+          
+          <!-- Menú de tres puntos (oculto cuando el modal esté abierto) -->
+          <div class="three-dots-menu" *ngIf="!isModalOpen">
+            <button class="three-dots-button" type="button" (click)="toggleMenu(i)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+                <circle cx="5" cy="12" r="1"></circle>
+              </svg>
+            </button>
+            
+            <div class="dropdown-menu" [class.show]="openMenuIndex === i">
+              <button class="dropdown-item edit-item" (click)="editEstadia(estadia)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Editar
+              </button>
+              <button class="dropdown-item delete-item" (click)="confirmDelete(i, estadia)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3,6 5,6 21,6"></polyline>
+                  <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalles (se mostrará condicionalmente) -->
+  <div *ngIf="isModalOpen" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Detalles de la Estadía: {{ selectedEstadia?.nombreEmpresa }}</h3>
+        <button class="modal-close-button" (click)="closeModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+
+
+
+
+      <div class="modal-body">
+        <div class="info-section">
+          <div class="section-title">1. Datos Generales de la Empresa</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Fecha</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fecha || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Razón Social</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.razonSocial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Domicilio</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.domicilio || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">C.P.</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.cp || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Municipio</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.municipio || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Estado</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.estado || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfonos</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonos || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Giro de Empresa</span>
+              <span class="details-value">
+                <span class="value-box">
+                  {{ selectedEstadia?.giroEmpresa || '—' }}
+                </span>
+              </span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.giroEmpresa === 'Otro'">
+              <span class="details-label">Giro (Especifique)</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.giroEmpresaOtro || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Tamaño de la Empresa</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tamanoEmpresa || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Tipo de Empresa</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoEmpresa || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">2. Descripción del Proyecto</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nivel</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nivel || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Nombre del Programa Educativo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreProgramaEducativo || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Alias</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.alias || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Área</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.area || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Descripción Problemática</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.descripcionProblematica || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">3. Alcance del Proyecto (opcional)</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Tipo de Alcance</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoAlcance || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.tipoAlcance === 'Otro'">
+              <span class="details-label">Alcance (Especifique)</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoAlcanceOtro || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Descripción del Producto</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.descripcionProducto || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Línea de Investigación</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.lineaInvestigacion || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">4. Datos del Asesor Industrial</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nombre</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAsesorIndustrial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Cargo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.cargoAsesorIndustrial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfono</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonoAsesorIndustrial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAsesorIndustrial || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">5. Compromisos del Alumno</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Opción de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.opcionEstadia || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.opcionEstadia === 'Foranea'">
+              <span class="details-label">Nombre y Firma del Tutor</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreFirmaTutor || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Nombre del Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAlumno || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Matrícula</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.matricula || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email del Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAlumno || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">NSS</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nss || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Número Celular</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.numeroCelular || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Campus</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.campus || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Sistema</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.sistema || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Horario del Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.horarioTrabajoAlumno || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha de Inicio de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaInicioEstadia || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha de Término de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaTerminoEstadia || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">6. Datos del Asesor Académico</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nombre</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAsesorAcademico || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Área de Adscripción</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.areaAdscripcion || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Cargo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.cargoAsesorAcademico || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfono</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonoAsesorAcademico || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAsesorAcademico || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha Evaluación Parcial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaEvaluacionParcial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha Evaluación Final</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaEvaluacionFinal || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Forma Seguimiento Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.formaSeguimientoAlumno || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Días y Horarios de Comunicación</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.diasHorariosComunicacion || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Forma Comunicación Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.formaComunicacionAsesorIndustrial
+                  || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Días y Horarios con Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{
+                  selectedEstadia?.diasHorariosComunicacionAsesorIndustrial || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">7. Firmas</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAlumno || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAsesorIndustrial || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Asesor Académico</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAsesorAcademico || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Jefe de Programa Educativo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaJefeProgramaEducativo || '—'
+                  }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Jefe Depto. Prácticas y Estadías</span>
+              <span class="details-value"><span class="value-box">{{
+                  selectedEstadia?.firmaJefeDepartamentoPracticasEstadias || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">8. Observaciones</div>
+          <div class="details-grid">
+            <div class="details-item full-row">
+              <span class="details-label">Observaciones Generales</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.observacionesGenerales || '—'
+                  }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">9. Documentos</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">INE del Padre/Tutor</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.inePadreTutor as f; else noIne">{{ f?.name || 'Adjunto (en
+                    sesión)' }}</ng-container>
+                  <ng-template #noIne>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">NSS (Activación)</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.nssActivacion as f2; else noNss">{{ f2?.name || 'Adjunto (en
+                    sesión)' }}</ng-container>
+                  <ng-template #noNss>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Otros Documentos</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.otrosDocumentos as f3; else noOtros">{{ f3?.name || 'Adjunto (en
+                    sesión)' }}</ng-container>
+                  <ng-template #noOtros>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+        <p class="modal-note">
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="details-button" (click)="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

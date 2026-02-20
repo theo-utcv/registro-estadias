@@ -1,0 +1,117 @@
+<div class="container">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner [config]="welcomeConfig"></app-welcome-banner>
+  
+  <div class="content-wrapper">
+
+    <!-- Barra de búsqueda -->
+    <div class="search-section">
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input 
+            type="text" 
+            class="search-input"
+            placeholder="Buscar por nombre, matrícula, carrera..."
+            [(ngModel)]="searchTerm"
+          >
+          <button 
+            *ngIf="searchTerm" 
+            class="clear-search-btn"
+            (click)="clearSearch()"
+            title="Limpiar búsqueda"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Estados de carga y error -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Cargando alumnos...</p>
+    </div>
+
+    <div *ngIf="error && !isLoading" class="error-state">
+      <p class="error-message">{{ error }}</p>
+      <button class="retry-btn" (click)="cargarAlumnos()">Reintentar</button>
+    </div>
+
+    <!-- ✅ Tabla de alumnos (solo mostrar si no hay error y no está cargando) -->
+    <div *ngIf="!isLoading && !error" class="table-container">
+      <div class="table-wrapper">
+        <!-- ✅ Mensaje cuando no hay alumnos -->
+        <div *ngIf="estudiantesFiltrados.length === 0" class="no-data-message">
+          <p>No se encontraron alumnos registrados</p>
+        </div>
+        
+        <!-- ✅ Tabla solo si hay datos -->
+        <table *ngIf="estudiantesFiltrados.length > 0" class="students-table">
+          <thead>
+            <tr class="table-header">
+              <th class="header-cell">Nombre Completo</th>
+              <th class="header-cell">Carrera</th>
+              <th class="header-cell">Matrícula</th>
+              <th class="header-cell">Correo</th>
+              <th class="header-cell">Teléfono</th>
+              <th class="header-cell actions-header">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let estudiante of estudiantesFiltrados">
+              <td class="table-cell">
+                <!-- ✅ Mostrar nombre completo -->
+                {{ estudiante.nombre }} {{ estudiante.apellido_paterno }} {{ estudiante.apellido_materno }}
+              </td>
+              <td class="table-cell">{{ estudiante.carrera_nombre || '—' }}</td>
+              <td class="table-cell">
+                <span class="placeholder-badge">{{ estudiante.matricula || '—' }}</span>
+              </td>
+              <td class="table-cell">{{ estudiante.email || '—' }}</td>
+              <td class="table-cell">{{ estudiante.telefono || '—' }}</td>
+              <td class="table-cell">
+                <div class="actions-container">
+                  <button 
+                    class="action-btn view-btn" 
+                    title="Visualizar"
+                    (click)="visualizar(estudiante)"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                  <button 
+                    class="action-btn download-btn" 
+                    title="Descargar"
+                    (click)="descargar(estudiante)"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7,10 12,15 17,10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ✅ Footer con número de alumnos -->
+    <div *ngIf="!isLoading && !error" class="footer">
+      <p class="footer-text">
+        {{ estudiantesFiltrados.length }} estudiantes registrados
+      </p>
+    </div>
+  </div>
+</div>

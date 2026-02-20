@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+/* Reset básico para asegurar consistencia */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  line-height: 1.5;
+  color: #333333; /* Usamos el color oscuro personalizado */
+}
+
+/* Definición de variables CSS para los colores personalizados */
+:root {
+  --v0-light-blue: #e0f2fe;
+  --v0-light-purple: #ede9fe;
+  --v0-accent-purple: #1d4ed8;
+  --v0-text-dark: #333333;
+  --v0-text-muted: #6b7280;
+
+  /* Colores base para inputs y bordes */
+  --background-color: #ffffff;
+  --input-border-color: #d1d5db; /* Gris claro para bordes de input */
+  --focus-ring-color: #2563eb; /* Azul para el foco */
+  --error-text-color: #ef4444; /* Rojo para mensajes de error */
+}

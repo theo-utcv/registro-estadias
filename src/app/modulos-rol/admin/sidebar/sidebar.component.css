@@ -1,0 +1,271 @@
+/* Sidebar principal */
+.sidebar {
+  font-family: 'Inter', sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  height: 100vh;
+  border-right: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.collapsed {
+  width: 4rem; /* 64px */
+  background-color: #374151;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.expanded {
+  width: 16rem; /* 256px */
+  background-color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.sidebar-header {
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.sidebar-header.collapsed {
+  background-color: #374151;
+  padding: 0.75rem;
+}
+
+.sidebar-header.expanded {
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  padding: 1rem;
+}
+
+.header-collapsed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-expanded {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  line-height: 1;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.user-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+}
+
+.toggle-button {
+  color: white;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .toggle-button {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.sidebar.collapsed .toggle-button:hover {
+  background-color: #4b5563;
+}
+
+.sidebar.expanded .toggle-button:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Contenido */
+.sidebar-content {
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.sidebar-content.collapsed {
+  background-color: #374151;
+}
+
+.sidebar-content.expanded {
+  background-color: white;
+}
+
+.menu-container {
+  padding: 0.25rem;
+}
+
+.sidebar.expanded .menu-container {
+  padding: 0.5rem;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Items del menú */
+.menu-item {
+  width: 100%;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+.menu-item.collapsed {
+  justify-content: center;
+  padding: 0.75rem;
+  color: #d1d5db;
+}
+
+.menu-item.collapsed:hover {
+  background-color: #4b5563;
+  color: white;
+}
+
+.menu-item.collapsed.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+.menu-item.expanded {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: #374151;
+}
+
+.menu-item.expanded:hover {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.menu-item.expanded.active {
+  background-color: #dbeafe;
+  color: #2563eb;
+  border-right: 2px solid #2563eb;
+}
+
+.menu-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.menu-text {
+  font-weight: 500;
+}
+
+/* Footer */
+.sidebar-footer {
+  transition: all 0.3s ease;
+}
+
+.sidebar-footer.collapsed {
+  background-color: #374151;
+  padding: 0.25rem;
+}
+
+.sidebar-footer.expanded {
+  background-color: white;
+  border-top: 1px solid #e5e7eb;
+  padding: 0.5rem;
+}
+
+/* Botón de logout */
+.logout-button {
+  width: 100%;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+.logout-button.collapsed {
+  justify-content: center;
+  padding: 0.75rem;
+  color: #d1d5db;
+}
+
+.logout-button.collapsed:hover {
+  background-color: #4b5563;
+  color: #f87171;
+}
+
+.logout-button.expanded {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: #374151;
+}
+
+.logout-button.expanded:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar.expanded {
+    width: 18rem; /* 288px en móvil */
+  }
+}
+
+/* Tooltips para modo colapsado */
+.sidebar.collapsed [title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-left: 0.5rem;
+  pointer-events: none;
+}
+
+.sidebar.collapsed [title] {
+  position: relative;
+}

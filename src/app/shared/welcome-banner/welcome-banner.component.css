@@ -1,0 +1,94 @@
+.welcome-banner {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-title {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.banner-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.125rem;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Variantes de color por rol */
+
+/* Admin - Azul profesional */
+.welcome-banner.admin {
+  --primary-color: #1e40af;
+  --secondary-color: #3b82f6;
+}
+
+/* Asesor - Azul de la barra lateral combinado con otro tono azul */
+.welcome-banner.asesor {
+  --primary-color: #2563eb;
+  --secondary-color: #1d4ed8;
+}
+
+/* Alumno - Azul consistente con admin y asesor */
+.welcome-banner.alumno {
+  --primary-color: #1e40af;
+  --secondary-color: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .welcome-banner {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .banner-title {
+    font-size: 1.5rem;
+  }
+  
+  .banner-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-banner {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .banner-title {
+    font-size: 1.25rem;
+  }
+  
+  .banner-subtitle {
+    font-size: 0.875rem;
+  }
+}

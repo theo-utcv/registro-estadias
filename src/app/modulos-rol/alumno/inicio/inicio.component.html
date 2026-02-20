@@ -1,0 +1,84 @@
+<div class="content-wrapper">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner 
+    [config]="welcomeConfig"
+    [userName]="userName">
+  </app-welcome-banner>
+
+  <div class="dashboard-grid">
+    <!-- Sección de Estado de Estadías -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Estado de Mis Estadías</h3>
+      </div>
+      <div class="card-content">
+        <div class="estado-overview">
+          <div class="estado-item">
+            <span class="estado-label">Borrador</span>
+            <span class="estado-count">{{ estadisticas.borrador || 0 }}</span>
+          </div>
+          <div class="estado-item">
+            <span class="estado-label">Enviada</span>
+            <span class="estado-count">{{ estadisticas.enviada || 0 }}</span>
+          </div>
+          <div class="estado-item">
+            <span class="estado-label">En Revisión</span>
+            <span class="estado-count">{{ estadisticas.enRevision || 0 }}</span>
+          </div>
+          <div class="estado-item">
+            <span class="estado-label">Aprobada</span>
+            <span class="estado-count">{{ estadisticas.aprobada || 0 }}</span>
+          </div>
+          <div class="estado-item">
+            <span class="estado-label">Finalizada</span>
+            <span class="estado-count">{{ estadisticas.finalizada || 0 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de Acciones Rápidas -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Acciones Rápidas</h3>
+      </div>
+      <div class="card-content">
+        <div class="quick-actions">
+          <button class="btn-primary" (click)="navegarA('/alumno/mis-estadias')">Ver Mis Estadías</button>
+          <button class="btn-primary" (click)="navegarA('/alumno/estadias')">Registrar Estadía</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección de Información Importante -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Información Importante</h3>
+      </div>
+      <div class="card-content">
+        <div class="info-list">
+          <div class="info-item">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Fecha límite para registro: 15 de Diciembre</span>
+          </div>
+          <div class="info-item">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Tu asesor: {{ asesorNombre }}</span>
+          </div>
+          <div class="info-item">
+            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>Carrera: {{ carreraNombre }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

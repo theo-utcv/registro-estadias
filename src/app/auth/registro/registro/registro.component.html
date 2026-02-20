@@ -1,0 +1,193 @@
+<div class="register-page-wrapper">
+  <!-- Header bar -->
+  <header class="header-bar">
+    <div class="header-content">
+      <h1 class="header-title">SRVIE</h1>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <div class="register-container">
+      <div class="form-card">
+        <div class="logo-section">
+          <div class="logo-container">
+            <img src="assets/logo_utcv.png" alt="Logo UTCV" class="logo-image" />
+          </div>
+          <h2 class="form-title">Registro</h2>
+        </div>
+
+        <!-- Mensajes -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+          {{ errorMessage }}
+        </div>
+
+        <form class="register-form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+          <!-- ================= CORREO ================= -->
+          <div class="form-section">
+            <h3 class="section-title">Correo institucional</h3>
+            <div class="form-group">
+              <label for="email">Correo</label>
+              <input type="email" id="email" class="form-input" placeholder="ejemplo@utcv.edu.mx"
+                [(ngModel)]="registerData.correo" name="correo" required email (blur)="detectarTipoCorreo()"
+                #email="ngModel" />
+              <span class="error-message" *ngIf="email.invalid && email.touched">
+                Ingresa un correo válido
+              </span>
+            </div>
+          </div>
+
+          <!-- ================= DATOS COMUNES ================= -->
+          <div class="form-section" *ngIf="tipoRegistro">
+            <h3 class="section-title">Información personal</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" class="form-input" [(ngModel)]="registerData.nombre" name="nombre" required />
+              </div>
+              <div class="form-group">
+                <label>Apellido paterno</label>
+                <input type="text" class="form-input" [(ngModel)]="registerData.apellidoPaterno" name="apellidoPaterno"
+                  required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Apellido materno</label>
+                <input type="text" class="form-input" [(ngModel)]="registerData.apellidoMaterno"
+                  name="apellidoMaterno" />
+              </div>
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" class="form-input" [(ngModel)]="registerData.telefono" name="telefono" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= ALUMNO ================= -->
+          <div class="form-section" *ngIf="tipoRegistro === 'ALUMNO'">
+            <h3 class="section-title">Datos de alumno</h3>
+            <div class="form-group">
+              <label>Matrícula</label>
+              <input type="text" class="form-input" [(ngModel)]="registerData.matricula" name="matricula" required />
+            </div>
+
+            <div class="form-group">
+              <label>Programa educativo</label>
+              <select class="form-select" [(ngModel)]="registerData.programaEducativoId" name="programaEducativoId"
+                required>
+                <option value="">Selecciona tu programa educativo</option>
+                <option *ngFor="let prog of programas" [value]="prog.id_programa_educativo">
+                  {{ prog.nombre }} ({{ prog.nivel }} - {{ prog.alias }})
+                </option>
+              </select>
+              <span class="error-message"
+                *ngIf="registerForm.controls['programaEducativoId']?.invalid && registerForm.controls['programaEducativoId']?.touched">
+                Debes seleccionar tu programa educativo
+              </span>
+            </div>
+
+          </div>
+
+          <!-- ================= PERSONAL ================= -->
+          <div class="form-section" *ngIf="tipoRegistro === 'PERSONAL'">
+            <h3 class="section-title">Datos académicos</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Rol</label>
+                <select class="form-select" [(ngModel)]="registerData.rol" name="rol" required>
+                  <option value="">Selecciona un rol</option>
+                  <option value="ASESOR_ACADEMICO">Docente / Asesor Académico</option>
+                  <option value="JEFE_CARRERA">Jefe de Carrera</option>
+                  <!-- si existe en BD, sino quítalo o agrega el rol -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Extensión</label>
+                <input type="text" class="form-input" [(ngModel)]="registerData.extension" name="extension" />
+              </div>
+            </div>
+
+            <!-- Aquí va el select de programas -->
+            <div class="form-group">
+              <label>Programa educativo</label>
+              <select class="form-select" [(ngModel)]="registerData.programaEducativoId" name="programaEducativoId"
+                required>
+                <option value="">Seleccione un programa</option>
+                <option *ngFor="let p of programas" [value]="p.id_programa_educativo">
+                  {{ p.area }} <!-- o {{ p.nombre }} si prefieres -->
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ================= CONTRASEÑA ================= -->
+          <div class="form-section" *ngIf="tipoRegistro">
+            <h3 class="section-title">Acceso</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" class="form-input" [(ngModel)]="registerData.contrasena" name="contrasena"
+                  minlength="8" required #pass="ngModel" [type]="showPassword ? 'text' : 'password'" />
+
+                <!-- Mensajes debajo de contraseña -->
+                <span class="error-message" *ngIf="pass.touched && pass.errors?.['required']">
+                  La contraseña es obligatoria
+                </span>
+                <span class="error-message" *ngIf="pass.touched && pass.errors?.['minlength']">
+                  La contraseña debe tener al menos 8 caracteres
+                </span>
+                <span class="warning-message"
+                  *ngIf="pass.touched && registerData.contrasena.length > 0 && registerData.contrasena.length < 12">
+                  Recomendamos usar 12 o más caracteres para mayor seguridad
+                </span>
+
+              </div>
+
+              <div class="form-group">
+                <label>Confirmar contraseña</label>
+                <input type="password" class="form-input" [(ngModel)]="registerData.confirmContrasena"
+                  name="confirmContrasena" required />
+              </div>
+            </div>
+            <span class="error-message" *ngIf="registerData.contrasena !== registerData.confirmContrasena">
+              Las contraseñas no coinciden
+            </span>
+          </div>
+
+          <!-- Toggle de mostrar/ocultar contraseña (opcional, pero útil) -->
+          <div class="form-group toggle-password">
+            <label>
+              <input type="checkbox" (change)="togglePasswordVisibility()" [checked]="showPassword">
+              Mostrar contraseñas
+            </label>
+          </div>
+
+          <!-- Botón -->
+          <div class="form-actions" *ngIf="tipoRegistro">
+            <button type="submit" class="btn-primary"
+              [disabled]="registerForm.invalid || registerData.contrasena !== registerData.confirmContrasena">
+              Crear cuenta
+            </button>
+          </div>
+
+        </form>
+
+        <div class="login-link">
+          <a routerLink="/sesion" class="login-text">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="copyright-text">
+        © 2025 Vinculación UTCV
+      </p>
+    </div>
+  </footer>
+</div>

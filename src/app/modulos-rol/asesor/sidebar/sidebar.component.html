@@ -1,0 +1,107 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<div [class]="getSidebarClasses()">
+  <!-- Header con nombre de usuario -->
+  <div [class]="getHeaderClasses()">
+    <div *ngIf="isCollapsed; else expandedHeader" class="header-collapsed">
+      <!-- Botón de toggle -->
+      <button 
+        (click)="toggleSidebar()"
+        class="toggle-button"
+        [title]="'Expandir menú'"
+      >
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path 
+            stroke-linecap="round" 
+            stroke-linejoin="round" 
+            stroke-width="2" 
+            [attr.d]="getIconPath('menu')"
+          ></path>
+        </svg>
+      </button>
+      <!-- Ícono de usuario -->
+      <svg class="user-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          stroke-width="2" 
+          [attr.d]="getIconPath('user')"
+        ></path>
+      </svg>
+    </div>
+
+    <ng-template #expandedHeader>
+      <div class="header-expanded">
+        <div class="user-info">
+          <svg class="user-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path 
+              stroke-linecap="round" 
+              stroke-linejoin="round" 
+              stroke-width="2" 
+              [attr.d]="getIconPath('user')"
+            ></path>
+          </svg>
+          <div class="user-details">
+            <span class="user-name">{{ authService.getUsuarioActual()?.nombre }} {{ authService.getUsuarioActual()?.apellidos }}</span>
+          </div>
+        </div>
+        <button 
+          (click)="toggleSidebar()"
+          class="toggle-button"
+          [title]="'Contraer menú'"
+        >
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path 
+              stroke-linecap="round" 
+              stroke-linejoin="round" 
+              stroke-width="2" 
+              [attr.d]="getIconPath('menu')"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Contenido principal del menú -->
+  <div [class]="getContentClasses()">
+    <div class="menu-container">
+      <div class="menu-list">
+        <button
+          *ngFor="let item of menuItems"
+          (click)="navigateTo(item.route, item.id)"
+          [class]="getMenuItemClasses(item.id)"
+          [title]="isCollapsed ? item.title : ''"
+        >
+          <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path 
+              stroke-linecap="round" 
+              stroke-linejoin="round" 
+              stroke-width="2" 
+              [attr.d]="getIconPath(item.icon)"
+            ></path>
+          </svg>
+          <span *ngIf="!isCollapsed" class="menu-text">{{ item.title }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer con cerrar sesión -->
+  <div [class]="getFooterClasses()">
+    <button
+      (click)="logout()"
+      [class]="getLogoutButtonClasses()"
+      [title]="isCollapsed ? 'Cerrar sesión' : ''"
+    >
+      <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          stroke-width="2" 
+          [attr.d]="getIconPath('logout')"
+        ></path>
+      </svg>
+      <span *ngIf="!isCollapsed" class="menu-text">Cerrar sesión</span>
+    </button>
+  </div>
+</div> 

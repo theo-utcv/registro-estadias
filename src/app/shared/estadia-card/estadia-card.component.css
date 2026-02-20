@@ -1,0 +1,234 @@
+.estadia-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+}
+
+.estadia-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.estado-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estado-borrador {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.estado-enviada {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+.estado-revision {
+  background-color: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fcd34d;
+}
+
+.estado-aprobada-asesor {
+  background-color: #d1fae5;
+  color: #059669;
+  border: 1px solid #6ee7b7;
+}
+
+.estado-rechazada {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.estado-finalizada {
+  background-color: #e0e7ff;
+  color: #7c3aed;
+  border: 1px solid #c7d2fe;
+}
+
+.estado-default {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* Acciones */
+.card-actions {
+  position: relative;
+}
+
+.menu-button {
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+
+.menu-button:hover {
+  color: #374151;
+}
+
+/* Contenido */
+.card-content {
+  margin-bottom: 1rem;
+}
+
+.estadia-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.estadia-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #6b7280;
+  min-width: 120px;
+  font-size: 0.875rem;
+}
+
+.info-value {
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.matricula {
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.observaciones-rechazo {
+  color: #dc2626;
+  font-weight: 500;
+  background-color: #fef2f2;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border-left: 3px solid #dc2626;
+}
+
+.comentarios-asesor {
+  color: #059669;
+  font-weight: 500;
+  background-color: #f0fdf4;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border-left: 3px solid #059669;
+}
+
+.comentarios-admin {
+  color: #7c3aed;
+  font-weight: 500;
+  background-color: #faf5ff;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border-left: 3px solid #7c3aed;
+}
+
+/* Footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.fecha-creacion,
+.fecha-actualizacion {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .estadia-card {
+    padding: 1rem;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .info-row {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .info-label {
+    min-width: auto;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+
+/* Material Menu personalizado */
+::ng-deep .mat-menu-panel {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+::ng-deep .mat-menu-item .mat-icon {
+  margin-right: 0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+

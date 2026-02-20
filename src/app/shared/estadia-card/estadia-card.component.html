@@ -1,0 +1,131 @@
+<div class="estadia-card">
+  <!-- Header de la tarjeta -->
+  <div class="card-header">
+    <div class="estado-badge" [class]="getEstadoClass()">
+      {{ getEstadoText() }}
+    </div>
+    
+    <!-- Menú de tres puntos -->
+    <div class="card-actions" *ngIf="showActions">
+      <button mat-icon-button [matMenuTriggerFor]="menu" class="menu-button">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      
+      <mat-menu #menu="matMenu">
+        <!-- Ver detalles - siempre visible -->
+        <button mat-menu-item (click)="onVerDetalles()">
+          <mat-icon>visibility</mat-icon>
+          <span>Ver detalles</span>
+        </button>
+        
+        <!-- Editar - solo si se puede editar -->
+        <button mat-menu-item (click)="onEditar()" *ngIf="canEdit()">
+          <mat-icon>edit</mat-icon>
+          <span>Editar</span>
+        </button>
+        
+        <!-- Eliminar - solo si se puede eliminar -->
+        <button mat-menu-item (click)="onEliminar()" *ngIf="canDelete()">
+          <mat-icon>delete</mat-icon>
+          <span>Eliminar</span>
+        </button>
+        
+        <!-- Aprobar - solo para asesores -->
+        <button mat-menu-item (click)="onAprobar()" *ngIf="canApprove()">
+          <mat-icon>check_circle</mat-icon>
+          <span>Aprobar</span>
+        </button>
+        
+        <!-- Rechazar - solo para asesores -->
+        <button mat-menu-item (click)="onRechazar()" *ngIf="canReject()">
+          <mat-icon>cancel</mat-icon>
+          <span>Rechazar</span>
+        </button>
+        
+        <!-- Aprobar por admin - solo para admins -->
+        <button mat-menu-item (click)="onAprobarAdmin()" *ngIf="canApproveAdmin()">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Aprobar final</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+
+  <!-- Contenido de la tarjeta -->
+  <div class="card-content">
+    <h3 class="estadia-title">{{ estadia.nombre_programa_educativo }}</h3>
+    
+    <div class="estadia-info">
+      <div class="info-row">
+        <span class="info-label">Empresa:</span>
+        <span class="info-value">{{ estadia.empresa_nombre }}</span>
+      </div>
+      
+      <div class="info-row">
+        <span class="info-label">Fecha inicio:</span>
+        <span class="info-value">{{ estadia.fecha_inicio_estadia | date:'dd/MM/yyyy' }}</span>
+      </div>
+      
+      <div class="info-row">
+        <span class="info-label">Fecha término:</span>
+        <span class="info-value">{{ estadia.fecha_termino_estadia | date:'dd/MM/yyyy' }}</span>
+      </div>
+      
+      <!-- Información adicional según el rol -->
+      <div class="info-row" *ngIf="userRole === 'asesor' || userRole === 'admin'">
+        <span class="info-label">Alumno:</span>
+        <span class="info-value">
+          {{ estadia.alumno_nombre }} {{ estadia.alumno_apellidos }}
+          <span class="matricula">({{ estadia.alumno_matricula }})</span>
+        </span>
+      </div>
+      
+      <div class="info-row" *ngIf="userRole === 'alumno'">
+        <span class="info-label">Asesor:</span>
+        <span class="info-value">
+          {{ estadia.asesor_nombre }} {{ estadia.asesor_apellidos }}
+        </span>
+      </div>
+      
+      <!-- Observaciones de rechazo -->
+      <div class="info-row" *ngIf="estadia.estado === 'rechazada' && estadia.observaciones_rechazo">
+        <span class="info-label">Observaciones:</span>
+        <span class="info-value observaciones-rechazo">{{ estadia.observaciones_rechazo }}</span>
+      </div>
+      
+      <!-- Comentarios del asesor -->
+      <div class="info-row" *ngIf="estadia.comentarios_asesor">
+        <span class="info-label">Comentarios asesor:</span>
+        <span class="info-value comentarios-asesor">{{ estadia.comentarios_asesor }}</span>
+      </div>
+      
+      <!-- Comentarios del admin -->
+      <div class="info-row" *ngIf="estadia.comentarios_admin">
+        <span class="info-label">Comentarios admin:</span>
+        <span class="info-value comentarios-admin">{{ estadia.comentarios_admin }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer de la tarjeta -->
+  <div class="card-footer">
+    <span class="fecha-creacion">
+      Creada: {{ estadia.created_at | date:'dd/MM/yyyy HH:mm' }}
+    </span>
+    <span class="fecha-actualizacion" *ngIf="estadia.updated_at !== estadia.created_at">
+      Actualizada: {{ estadia.updated_at | date:'dd/MM/yyyy HH:mm' }}
+    </span>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

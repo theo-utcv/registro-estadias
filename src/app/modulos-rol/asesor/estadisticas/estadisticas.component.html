@@ -1,0 +1,133 @@
+<div class="estadisticas-container">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner [config]="welcomeConfig"></app-welcome-banner>
+
+  <div class="stats-overview" *ngIf="!loading">
+    <div class="stat-card total">
+      <div class="stat-icon">
+        <i class="fas fa-file-alt"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ estadisticas.totalEstadias || 0 }}</h3>
+        <p>Total de Estadías</p>
+      </div>
+    </div>
+
+    <div class="stat-card pending">
+      <div class="stat-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ estadisticas.pendientes || 0 }}</h3>
+        <p>Pendientes de Revisión</p>
+        <span class="percentage" *ngIf="estadisticas.totalEstadias > 0">
+          {{ calcularPorcentaje(estadisticas.pendientes, estadisticas.totalEstadias) }}%
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card approved">
+      <div class="stat-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ estadisticas.aprobadas || 0 }}</h3>
+        <p>Estadías Aprobadas</p>
+        <span class="percentage" *ngIf="estadisticas.totalEstadias > 0">
+          {{ calcularPorcentaje(estadisticas.aprobadas, estadisticas.totalEstadias) }}%
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card rejected">
+      <div class="stat-icon">
+        <i class="fas fa-times-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>{{ estadisticas.rechazadas || 0 }}</h3>
+        <p>Estadías Rechazadas</p>
+        <span class="percentage" *ngIf="estadisticas.totalEstadias > 0">
+          {{ calcularPorcentaje(estadisticas.rechazadas, estadisticas.totalEstadias) }}%
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-section" *ngIf="!loading">
+    <div class="chart-container">
+      <h2>Distribución por Estado</h2>
+      <div class="pie-chart">
+        <div class="chart-segment approved" 
+             *ngIf="estadisticas.aprobadas > 0"
+             [style.transform]="'rotate(' + (estadisticas.aprobadas / estadisticas.totalEstadias * 360) + 'deg)'">
+          <span class="segment-label">Aprobadas</span>
+        </div>
+        <div class="chart-segment rejected" 
+             *ngIf="estadisticas.rechazadas > 0"
+             [style.transform]="'rotate(' + (estadisticas.rechazadas / estadisticas.totalEstadias * 360) + 'deg)'">
+          <span class="segment-label">Rechazadas</span>
+        </div>
+        <div class="chart-segment pending" 
+             *ngIf="estadisticas.pendientes > 0"
+             [style.transform]="'rotate(' + (estadisticas.pendientes / estadisticas.totalEstadias * 360) + 'deg)'">
+          <span class="segment-label">Pendientes</span>
+        </div>
+        <div class="chart-center">
+          <span class="total-number">{{ estadisticas.totalEstadias || 0 }}</span>
+          <span class="total-label">Total</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-container">
+      <h2>Actividad Reciente</h2>
+      <div class="timeline" *ngIf="estadisticas.actividadReciente && estadisticas.actividadReciente.length > 0">
+        <div class="timeline-item" *ngFor="let actividad of estadisticas.actividadReciente">
+          <div class="timeline-marker" [ngClass]="actividad.tipo"></div>
+          <div class="timeline-content">
+            <h4>{{ actividad.accion }}</h4>
+            <p>{{ actividad.descripcion }}</p>
+            <span class="timeline-date">{{ actividad.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="no-activity" *ngIf="!estadisticas.actividadReciente || estadisticas.actividadReciente.length === 0">
+        <p>No hay actividad reciente para mostrar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="performance-metrics" *ngIf="!loading">
+    <h2>Métricas de Rendimiento</h2>
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <h4>Tiempo Promedio de Revisión</h4>
+        <div class="metric-value">
+          <span class="number">{{ estadisticas.tiempoPromedioRevision || 'N/A' }}</span>
+          <span class="unit">días</span>
+        </div>
+      </div>
+      
+      <div class="metric-item">
+        <h4>Estadías por Mes</h4>
+        <div class="metric-value">
+          <span class="number">{{ estadisticas.estadiasPorMes || 0 }}</span>
+          <span class="unit">estadías</span>
+        </div>
+      </div>
+      
+      <div class="metric-item">
+        <h4>Porcentaje de Aprobación</h4>
+        <div class="metric-value">
+          <span class="number">{{ estadisticas.totalEstadias > 0 ? calcularPorcentaje(estadisticas.aprobadas, estadisticas.totalEstadias) : 0 }}</span>
+          <span class="unit">%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Cargando estadísticas...</p>
+  </div>
+</div> 

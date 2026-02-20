@@ -1,0 +1,1404 @@
+<div class="form-page-wrapper">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner 
+    [config]="welcomeConfig">
+  </app-welcome-banner>
+
+  <div class="form-container">
+
+    <form #internshipForm="ngForm" (ngSubmit)="onSubmit(internshipForm)" class="form-sections-wrapper">
+      <div class="accordion-group">
+        <!-- Apartado 1: Datos Generales de la Empresa -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-1')"
+          >
+            1. Datos Generales de la Empresa
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-1']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-1'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field">
+                  <label for="nombreEmpresa" class="form-label">Nombre de la empresa</label>
+                  <input
+                    type="text"
+                    id="nombreEmpresa"
+                    name="nombreEmpresa"
+                    [(ngModel)]="formData.nombreEmpresa"
+                    required
+                    #nombreEmpresa="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nombreEmpresa.invalid && (nombreEmpresa.dirty || nombreEmpresa.touched)" class="error-message">
+                    El nombre de la empresa es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="fecha" class="form-label">Fecha</label>
+                  <input
+                    type="date"
+                    id="fecha"
+                    name="fecha"
+                    [(ngModel)]="formData.fecha"
+                    required
+                    #fecha="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="fecha.invalid && (fecha.dirty || fecha.touched)" class="error-message">
+                    La fecha es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="razonSocial" class="form-label">Razón social de la empresa</label>
+                  <input
+                    type="text"
+                    id="razonSocial"
+                    name="razonSocial"
+                    [(ngModel)]="formData.razonSocial"
+                    required
+                    #razonSocial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="razonSocial.invalid && (razonSocial.dirty || razonSocial.touched)" class="error-message">
+                    La razón social es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="domicilio" class="form-label">Domicilio</label>
+                  <input
+                    type="text"
+                    id="domicilio"
+                    name="domicilio"
+                    [(ngModel)]="formData.domicilio"
+                    required
+                    #domicilio="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="domicilio.invalid && (domicilio.dirty || domicilio.touched)" class="error-message">
+                    El domicilio es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="telefonos" class="form-label">Teléfonos</label>
+                  <input
+                    type="text"
+                    id="telefonos"
+                    name="telefonos"
+                    [(ngModel)]="formData.telefonos"
+                    required
+                    #telefonos="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="telefonos.invalid && (telefonos.dirty || telefonos.touched)" class="error-message">
+                    Los teléfonos son requeridos.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cp" class="form-label">C.P.</label>
+                  <input
+                    type="text"
+                    id="cp"
+                    name="cp"
+                    [(ngModel)]="formData.cp"
+                    required
+                    #cp="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="cp.invalid && (cp.dirty || cp.touched)" class="error-message">
+                    El C.P. es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="municipio" class="form-label">Municipio</label>
+                  <input
+                    type="text"
+                    id="municipio"
+                    name="municipio"
+                    [(ngModel)]="formData.municipio"
+                    required
+                    #municipio="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="municipio.invalid && (municipio.dirty || municipio.touched)" class="error-message">
+                    El municipio es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="estado" class="form-label">Estado</label>
+                  <input
+                    type="text"
+                    id="estado"
+                    name="estado"
+                    [(ngModel)]="formData.estado"
+                    required
+                    #estado="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="estado.invalid && (estado.dirty || estado.touched)" class="error-message">
+                    El estado es requerido.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Giro de la Empresa/Institución</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="giroEmpresa"
+                        value="Comercial"
+                        [(ngModel)]="formData.giroEmpresa"
+                        required
+                        #giroEmpresa="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Comercial</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="giroEmpresa"
+                        value="Industrial"
+                        [(ngModel)]="formData.giroEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Industrial</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="giroEmpresa"
+                        value="Servicios"
+                        [(ngModel)]="formData.giroEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Servicios</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="giroEmpresa"
+                        value="Educativo"
+                        [(ngModel)]="formData.giroEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Educativo</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="giroEmpresa"
+                        value="Otro"
+                        [(ngModel)]="formData.giroEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Otro</span>
+                    </label>
+                  </div>
+                  <div *ngIf="giroEmpresa.invalid && (giroEmpresa.dirty || giroEmpresa.touched)" class="error-message">
+                    El giro de la empresa es requerido.
+                  </div>
+                </div>
+                <div class="form-field" *ngIf="formData.giroEmpresa === 'Otro'">
+                  <label for="giroEmpresaOtro" class="form-label">Especifique</label>
+                  <input
+                    type="text"
+                    id="giroEmpresaOtro"
+                    name="giroEmpresaOtro"
+                    [(ngModel)]="formData.giroEmpresaOtro"
+                    required
+                    #giroEmpresaOtro="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="giroEmpresaOtro.invalid && (giroEmpresaOtro.dirty || giroEmpresaOtro.touched)" class="error-message">
+                    Especifique el giro de la empresa.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Tamaño de la empresa</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tamanoEmpresa"
+                        value="1-10"
+                        [(ngModel)]="formData.tamanoEmpresa"
+                        required
+                        #tamanoEmpresa="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">1-10</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tamanoEmpresa"
+                        value="11-50"
+                        [(ngModel)]="formData.tamanoEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">11-50</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tamanoEmpresa"
+                        value="51-150"
+                        [(ngModel)]="formData.tamanoEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">51-150</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tamanoEmpresa"
+                        value="Mas de 151"
+                        [(ngModel)]="formData.tamanoEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Más de 151</span>
+                    </label>
+                  </div>
+                  <div *ngIf="tamanoEmpresa.invalid && (tamanoEmpresa.dirty || tamanoEmpresa.touched)" class="error-message">
+                    El tamaño de la empresa es requerido.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Tipo de empresa</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tipoEmpresa"
+                        value="Publica"
+                        [(ngModel)]="formData.tipoEmpresa"
+                        required
+                        #tipoEmpresa="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Pública</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tipoEmpresa"
+                        value="Privada"
+                        [(ngModel)]="formData.tipoEmpresa"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Privada</span>
+                    </label>
+                  </div>
+                  <div *ngIf="tipoEmpresa.invalid && (tipoEmpresa.dirty || tipoEmpresa.touched)" class="error-message">
+                    El tipo de empresa es requerido.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 2: Descripción del Proyecto de Estadía Solicitado -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-2')"
+          >
+            2. Descripción del Proyecto de Estadía Solicitado
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-2']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-2'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field">
+                  <label for="nivel" class="form-label">Nivel</label>
+                  <select
+                    id="nivel"
+                    name="nivel"
+                    [(ngModel)]="formData.nivel"
+                    required
+                    #nivel="ngModel"
+                    class="custom-input"
+                  >
+                    <option [ngValue]="undefined" disabled selected>Seleccione un nivel</option>
+                    <option value="TSU">TSU</option>
+                    <option value="ING">ING</option>
+                  </select>
+                  <div *ngIf="nivel.invalid && (nivel.dirty || nivel.touched)" class="error-message">
+                    El nivel es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="nombreProgramaEducativo" class="form-label">Nombre del programa educativo</label>
+                  <input
+                    type="text"
+                    id="nombreProgramaEducativo"
+                    name="nombreProgramaEducativo"
+                    [(ngModel)]="formData.nombreProgramaEducativo"
+                    required
+                    #nombreProgramaEducativo="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nombreProgramaEducativo.invalid && (nombreProgramaEducativo.dirty || nombreProgramaEducativo.touched)" class="error-message">
+                    El nombre del programa educativo es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="alias" class="form-label">Alias</label>
+                  <input
+                    type="text"
+                    id="alias"
+                    name="alias"
+                    [(ngModel)]="formData.alias"
+                    required
+                    #alias="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="alias.invalid && (alias.dirty || alias.touched)" class="error-message">
+                    El alias es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="area" class="form-label">Área (si aplica)</label>
+                  <input
+                    type="text"
+                    id="area"
+                    name="area"
+                    [(ngModel)]="formData.area"
+                    class="custom-input"
+                  />
+                </div>
+                <div class="form-field full-width">
+                  <label for="descripcionProblematica" class="form-label">Descripción de la problemática</label>
+                  <textarea
+                    id="descripcionProblematica"
+                    name="descripcionProblematica"
+                    [(ngModel)]="formData.descripcionProblematica"
+                    required
+                    #descripcionProblematica="ngModel"
+                    class="custom-textarea"
+                  ></textarea>
+                  <div *ngIf="descripcionProblematica.invalid && (descripcionProblematica.dirty || descripcionProblematica.touched)" class="error-message">
+                    La descripción de la problemática es requerida.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 3: Alcance del Proyecto de Estadía (opcional) -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-3')"
+          >
+            3. Alcance del Proyecto de Estadía (opcional)
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-3']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-3'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Tipo de alcance</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tipoAlcance"
+                        value="Transferencia tecnologica"
+                        [(ngModel)]="formData.tipoAlcance"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Transferencia tecnológica</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tipoAlcance"
+                        value="Innovacion de metodos y/o procesos"
+                        [(ngModel)]="formData.tipoAlcance"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Innovación de métodos y/o procesos</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="tipoAlcance"
+                        value="Otro"
+                        [(ngModel)]="formData.tipoAlcance"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Otro</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-field" *ngIf="formData.tipoAlcance === 'Otro'">
+                  <label for="tipoAlcanceOtro" class="form-label">Especifique</label>
+                  <input
+                    type="text"
+                    id="tipoAlcanceOtro"
+                    name="tipoAlcanceOtro"
+                    [(ngModel)]="formData.tipoAlcanceOtro"
+                    class="custom-input"
+                  />
+                </div>
+                <div class="form-field full-width">
+                  <label for="descripcionProducto" class="form-label">Descripción del producto a generar</label>
+                  <textarea
+                    id="descripcionProducto"
+                    name="descripcionProducto"
+                    [(ngModel)]="formData.descripcionProducto"
+                    class="custom-textarea"
+                  ></textarea>
+                </div>
+                <div class="form-field full-width">
+                  <label for="lineaInvestigacion" class="form-label">Línea de investigación a la que corresponde</label>
+                  <input
+                    type="text"
+                    id="lineaInvestigacion"
+                    name="lineaInvestigacion"
+                    [(ngModel)]="formData.lineaInvestigacion"
+                    class="custom-input"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 4: Datos del Asesor Industrial -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-4')"
+          >
+            4. Datos del Asesor Industrial
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-4']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-4'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field">
+                  <label for="nombreAsesorIndustrial" class="form-label">Nombre</label>
+                  <input
+                    type="text"
+                    id="nombreAsesorIndustrial"
+                    name="nombreAsesorIndustrial"
+                    [(ngModel)]="formData.nombreAsesorIndustrial"
+                    required
+                    #nombreAsesorIndustrial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nombreAsesorIndustrial.invalid && (nombreAsesorIndustrial.dirty || nombreAsesorIndustrial.touched)" class="error-message">
+                    El nombre del asesor industrial es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cargoAsesorIndustrial" class="form-label">Cargo</label>
+                  <input
+                    type="text"
+                    id="cargoAsesorIndustrial"
+                    name="cargoAsesorIndustrial"
+                    [(ngModel)]="formData.cargoAsesorIndustrial"
+                    required
+                    #cargoAsesorIndustrial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="cargoAsesorIndustrial.invalid && (cargoAsesorIndustrial.dirty || cargoAsesorIndustrial.touched)" class="error-message">
+                    El cargo del asesor industrial es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="telefonoAsesorIndustrial" class="form-label">Teléfono y/o extensiones</label>
+                  <input
+                    type="text"
+                    id="telefonoAsesorIndustrial"
+                    name="telefonoAsesorIndustrial"
+                    [(ngModel)]="formData.telefonoAsesorIndustrial"
+                    required
+                    #telefonoAsesorIndustrial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="telefonoAsesorIndustrial.invalid && (telefonoAsesorIndustrial.dirty || telefonoAsesorIndustrial.touched)" class="error-message">
+                    El teléfono del asesor industrial es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="emailAsesorIndustrial" class="form-label">E-mail</label>
+                  <input
+                    type="email"
+                    id="emailAsesorIndustrial"
+                    name="emailAsesorIndustrial"
+                    [(ngModel)]="formData.emailAsesorIndustrial"
+                    required
+                    email
+                    #emailAsesorIndustrial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="emailAsesorIndustrial.invalid && (emailAsesorIndustrial.dirty || emailAsesorIndustrial.touched)" class="error-message">
+                    <span *ngIf="emailAsesorIndustrial.errors?.['required']">El email del asesor industrial es requerido.</span>
+                    <span *ngIf="emailAsesorIndustrial.errors?.['email']">Ingrese un correo electrónico válido.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 5: Compromisos del Alumno -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-5')"
+          >
+            5. Compromisos del Alumno
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-5']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-5'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <p class="text-muted full-width">
+                  {{'>'}} El alumno es responsable de presentarse a recibir asesorías de seguimiento en las
+                  instalaciones de la universidad.
+                </p>
+                <p class="text-muted full-width">
+                  {{'>'}} La universidad no obliga al estudiante a que realice sus estadías fuera de un radio de 40
+                  kilómetros de distancia alrededor de la Universidad, es responsabilidad de los tutores autorizar y
+                  asumir los gastos y riesgos que se generen derivados de una estancia foránea.
+                </p>
+                <p class="text-muted full-width">
+                  {{'>'}} Anexar copia del INE del padre o tutor
+                </p>
+
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Opción de estadía</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="opcionEstadia"
+                        value="Local"
+                        [(ngModel)]="formData.opcionEstadia"
+                        required
+                        #opcionEstadia="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Local</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="opcionEstadia"
+                        value="Foranea"
+                        [(ngModel)]="formData.opcionEstadia"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Foránea</span>
+                    </label>
+                  </div>
+                  <div *ngIf="opcionEstadia.invalid && (opcionEstadia.dirty || opcionEstadia.touched)" class="error-message">
+                    La opción de estadía es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="nombreFirmaTutor" class="form-label">Nombre y firma del tutor</label>
+                  <input
+                    type="text"
+                    id="nombreFirmaTutor"
+                    name="nombreFirmaTutor"
+                    [(ngModel)]="formData.nombreFirmaTutor"
+                    [disabled]="formData.opcionEstadia !== 'Foranea'"
+                    [required]="formData.opcionEstadia === 'Foranea'"
+                    #nombreFirmaTutor="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nombreFirmaTutor.invalid && (nombreFirmaTutor.dirty || nombreFirmaTutor.touched)" class="error-message">
+                    El nombre y firma del tutor son requeridos.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="nombreAlumno" class="form-label">Nombre del alumno</label>
+                  <input
+                    type="text"
+                    id="nombreAlumno"
+                    name="nombreAlumno"
+                    [(ngModel)]="formData.nombreAlumno"
+                    required
+                    #nombreAlumno="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nombreAlumno.invalid && (nombreAlumno.dirty || nombreAlumno.touched)" class="error-message">
+                    El nombre del alumno es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="matricula" class="form-label">Matrícula</label>
+                  <input
+                    type="text"
+                    id="matricula"
+                    name="matricula"
+                    [(ngModel)]="formData.matricula"
+                    required
+                    #matricula="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="matricula.invalid && (matricula.dirty || matricula.touched)" class="error-message">
+                    La matrícula es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="emailAlumno" class="form-label">E-mail</label>
+                  <input
+                    type="email"
+                    id="emailAlumno"
+                    name="emailAlumno"
+                    [(ngModel)]="formData.emailAlumno"
+                    required
+                    email
+                    #emailAlumno="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="emailAlumno.invalid && (emailAlumno.dirty || emailAlumno.touched)" class="error-message">
+                    <span *ngIf="emailAlumno.errors?.['required']">El email del alumno es requerido.</span>
+                    <span *ngIf="emailAlumno.errors?.['email']">Ingrese un correo electrónico válido.</span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="nss" class="form-label">NSS (No. Seguridad Social)</label>
+                  <input
+                    type="text"
+                    id="nss"
+                    name="nss"
+                    [(ngModel)]="formData.nss"
+                    required
+                    #nss="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="nss.invalid && (nss.dirty || nss.touched)" class="error-message">
+                    El NSS es requerido.
+                  </div>
+                  <p class="text-xs text-muted">Instrucción para anexar copia de activación</p>
+                </div>
+                <div class="form-field">
+                  <label for="numeroCelular" class="form-label">Número celular</label>
+                  <input
+                    type="tel"
+                    id="numeroCelular"
+                    name="numeroCelular"
+                    [(ngModel)]="formData.numeroCelular"
+                    required
+                    #numeroCelular="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="numeroCelular.invalid && (numeroCelular.dirty || numeroCelular.touched)" class="error-message">
+                    El número celular es requerido.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Campus</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="campus"
+                        value="Cuitlahuac"
+                        [(ngModel)]="formData.campus"
+                        required
+                        #campus="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Cuitláhuac</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="campus"
+                        value="Maltrata"
+                        [(ngModel)]="formData.campus"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Maltrata</span>
+                    </label>
+                  </div>
+                  <div *ngIf="campus.invalid && (campus.dirty || campus.touched)" class="error-message">
+                    El campus es requerido.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Sistema</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="sistema"
+                        value="Escolarizado"
+                        [(ngModel)]="formData.sistema"
+                        required
+                        #sistema="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Escolarizado</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="sistema"
+                        value="Despresurizado"
+                        [(ngModel)]="formData.sistema"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Despresurizado</span>
+                    </label>
+                  </div>
+                  <div *ngIf="sistema.invalid && (sistema.dirty || sistema.touched)" class="error-message">
+                    El sistema es requerido.
+                  </div>
+                </div>
+                <div class="form-field full-width">
+                  <label for="horarioTrabajoAlumno" class="form-label">Horario de trabajo del alumno</label>
+                  <textarea
+                    id="horarioTrabajoAlumno"
+                    name="horarioTrabajoAlumno"
+                    [(ngModel)]="formData.horarioTrabajoAlumno"
+                    required
+                    #horarioTrabajoAlumno="ngModel"
+                    class="custom-textarea"
+                  ></textarea>
+                  <div *ngIf="horarioTrabajoAlumno.invalid && (horarioTrabajoAlumno.dirty || horarioTrabajoAlumno.touched)" class="error-message">
+                    El horario de trabajo del alumno es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="fechaInicioEstadia" class="form-label">Fecha de inicio de estadía</label>
+                  <input
+                    type="date"
+                    id="fechaInicioEstadia"
+                    name="fechaInicioEstadia"
+                    [(ngModel)]="formData.fechaInicioEstadia"
+                    required
+                    #fechaInicioEstadia="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="fechaInicioEstadia.invalid && (fechaInicioEstadia.dirty || fechaInicioEstadia.touched)" class="error-message">
+                    La fecha de inicio de estadía es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="fechaTerminoEstadia" class="form-label">Fecha de término de estadía</label>
+                  <input
+                    type="date"
+                    id="fechaTerminoEstadia"
+                    name="fechaTerminoEstadia"
+                    [(ngModel)]="formData.fechaTerminoEstadia"
+                    required
+                    #fechaTerminoEstadia="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="fechaTerminoEstadia.invalid && (fechaTerminoEstadia.dirty || fechaTerminoEstadia.touched)" class="error-message">
+                    La fecha de término de estadía es requerida.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 6: Datos del Asesor Académico -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-6')"
+          >
+            6. Datos del Asesor Académico
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-6']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-6'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field">
+                  <label for="asesorAcademicoId" class="form-label">Asesor Académico</label>
+                  <select
+                    id="asesorAcademicoId"
+                    name="asesorAcademicoId"
+                    [(ngModel)]="formData.asesorAcademicoId"
+                    required
+                    #asesorAcademicoId="ngModel"
+                    class="custom-input"
+                    (change)="onAsesorChange()"
+                  >
+                    <option value="">Selecciona tu asesor académico</option>
+                    <option *ngFor="let asesor of asesores" [value]="asesor.id">
+                      {{ asesor.nombre }} {{ asesor.apellidos }}
+                    </option>
+                  </select>
+                  <div *ngIf="asesorAcademicoId.invalid && (asesorAcademicoId.dirty || asesorAcademicoId.touched)" class="error-message">
+                    Debes seleccionar tu asesor académico.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="areaAdscripcion" class="form-label">Área de adscripción</label>
+                  <input
+                    type="text"
+                    id="areaAdscripcion"
+                    name="areaAdscripcion"
+                    [(ngModel)]="formData.areaAdscripcion"
+                    required
+                    #areaAdscripcion="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="areaAdscripcion.invalid && (areaAdscripcion.dirty || areaAdscripcion.touched)" class="error-message">
+                    El área de adscripción es requerida.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Cargo</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="cargoAsesorAcademico"
+                        value="PA"
+                        [(ngModel)]="formData.cargoAsesorAcademico"
+                        required
+                        #cargoAsesorAcademico="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">PA</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="cargoAsesorAcademico"
+                        value="PTC"
+                        [(ngModel)]="formData.cargoAsesorAcademico"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">PTC</span>
+                    </label>
+                  </div>
+                  <div *ngIf="cargoAsesorAcademico.invalid && (cargoAsesorAcademico.dirty || cargoAsesorAcademico.touched)" class="error-message">
+                    El cargo del asesor académico es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="telefonoAsesorAcademico" class="form-label">Teléfono (con extensión)</label>
+                  <input
+                    type="text"
+                    id="telefonoAsesorAcademico"
+                    name="telefonoAsesorAcademico"
+                    [(ngModel)]="formData.telefonoAsesorAcademico"
+                    required
+                    #telefonoAsesorAcademico="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="telefonoAsesorAcademico.invalid && (telefonoAsesorAcademico.dirty || telefonoAsesorAcademico.touched)" class="error-message">
+                    El teléfono del asesor académico es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="emailAsesorAcademico" class="form-label">E-mail</label>
+                  <input
+                    type="email"
+                    id="emailAsesorAcademico"
+                    name="emailAsesorAcademico"
+                    [(ngModel)]="formData.emailAsesorAcademico"
+                    required
+                    email
+                    #emailAsesorAcademico="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="emailAsesorAcademico.invalid && (emailAsesorAcademico.dirty || emailAsesorAcademico.touched)" class="error-message">
+                    <span *ngIf="emailAsesorAcademico.errors?.['required']">El email del asesor académico es requerido.</span>
+                    <span *ngIf="emailAsesorAcademico.errors?.['email']">Ingrese un correo electrónico válido.</span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="fechaEvaluacionParcial" class="form-label">Fecha de evaluación: Parcial</label>
+                  <input
+                    type="date"
+                    id="fechaEvaluacionParcial"
+                    name="fechaEvaluacionParcial"
+                    [(ngModel)]="formData.fechaEvaluacionParcial"
+                    required
+                    #fechaEvaluacionParcial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="fechaEvaluacionParcial.invalid && (fechaEvaluacionParcial.dirty || fechaEvaluacionParcial.touched)" class="error-message">
+                    La fecha de evaluación parcial es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="fechaEvaluacionFinal" class="form-label">Fecha de evaluación: Final</label>
+                  <input
+                    type="date"
+                    id="fechaEvaluacionFinal"
+                    name="fechaEvaluacionFinal"
+                    [(ngModel)]="formData.fechaEvaluacionFinal"
+                    required
+                    #fechaEvaluacionFinal="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="fechaEvaluacionFinal.invalid && (fechaEvaluacionFinal.dirty || fechaEvaluacionFinal.touched)" class="error-message">
+                    La fecha de evaluación final es requerida.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Forma de seguimiento con alumno</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="formaSeguimientoAlumno"
+                        value="Presencial"
+                        [(ngModel)]="formData.formaSeguimientoAlumno"
+                        required
+                        #formaSeguimientoAlumno="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Presencial</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="formaSeguimientoAlumno"
+                        value="A distancia"
+                        [(ngModel)]="formData.formaSeguimientoAlumno"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">A distancia</span>
+                    </label>
+                  </div>
+                  <div *ngIf="formaSeguimientoAlumno.invalid && (formaSeguimientoAlumno.dirty || formaSeguimientoAlumno.touched)" class="error-message">
+                    La forma de seguimiento con el alumno es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="diasHorariosComunicacion" class="form-label">Días y horarios de comunicación</label>
+                  <input
+                    type="text"
+                    id="diasHorariosComunicacion"
+                    name="diasHorariosComunicacion"
+                    [(ngModel)]="formData.diasHorariosComunicacion"
+                    required
+                    #diasHorariosComunicacion="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="diasHorariosComunicacion.invalid && (diasHorariosComunicacion.dirty || diasHorariosComunicacion.touched)" class="error-message">
+                    Los días y horarios de comunicación son requeridos.
+                  </div>
+                </div>
+                <div class="form-field radio-group-container">
+                  <label class="form-label">Forma de comunicación con asesor industrial</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="formaComunicacionAsesorIndustrial"
+                        value="Presencial"
+                        [(ngModel)]="formData.formaComunicacionAsesorIndustrial"
+                        required
+                        #formaComunicacionAsesorIndustrial="ngModel"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">Presencial</span>
+                    </label>
+                    <label class="radio-item">
+                      <input
+                        type="radio"
+                        name="formaComunicacionAsesorIndustrial"
+                        value="A distancia"
+                        [(ngModel)]="formData.formaComunicacionAsesorIndustrial"
+                        class="custom-radio"
+                      />
+                      <span class="radio-label">A distancia</span>
+                    </label>
+                  </div>
+                  <div *ngIf="formaComunicacionAsesorIndustrial.invalid && (formaComunicacionAsesorIndustrial.dirty || formaComunicacionAsesorIndustrial.touched)" class="error-message">
+                    La forma de comunicación con el asesor industrial es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="diasHorariosComunicacionAsesorIndustrial" class="form-label">Días y horarios de comunicación con asesor industrial</label>
+                  <input
+                    type="text"
+                    id="diasHorariosComunicacionAsesorIndustrial"
+                    name="diasHorariosComunicacionAsesorIndustrial"
+                    [(ngModel)]="formData.diasHorariosComunicacionAsesorIndustrial"
+                    required
+                    #diasHorariosComunicacionAsesorIndustrial="ngModel"
+                    class="custom-input"
+                  />
+                  <div *ngIf="diasHorariosComunicacionAsesorIndustrial.invalid && (diasHorariosComunicacionAsesorIndustrial.dirty || diasHorariosComunicacionAsesorIndustrial.touched)" class="error-message">
+                    Los días y horarios de comunicación con el asesor industrial son requeridos.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 7: Firma de las partes involucradas -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-7')"
+          >
+            7. Firma de las partes involucradas
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-7']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-7'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field">
+                  <label for="firmaAlumno" class="form-label">Alumno (Nombre y Firma)</label>
+                  <input
+                    type="text"
+                    id="firmaAlumno"
+                    name="firmaAlumno"
+                    [(ngModel)]="formData.firmaAlumno"
+                    required
+                    #firmaAlumno="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="firmaAlumno.invalid && (firmaAlumno.dirty || firmaAlumno.touched)" class="error-message">
+                    El nombre del alumno para la firma es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="firmaAsesorIndustrial" class="form-label">Asesor industrial (Nombre y Firma)</label>
+                  <input
+                    type="text"
+                    id="firmaAsesorIndustrial"
+                    name="firmaAsesorIndustrial"
+                    [(ngModel)]="formData.firmaAsesorIndustrial"
+                    required
+                    #firmaAsesorIndustrial="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="firmaAsesorIndustrial.invalid && (firmaAsesorIndustrial.dirty || firmaAsesorIndustrial.touched)" class="error-message">
+                    El nombre del asesor industrial para la firma es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="firmaAsesorAcademico" class="form-label">Asesor académico (Nombre y Firma)</label>
+                  <input
+                    type="text"
+                    id="firmaAsesorAcademico"
+                    name="firmaAsesorAcademico"
+                    [(ngModel)]="formData.firmaAsesorAcademico"
+                    required
+                    #firmaAsesorAcademico="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="firmaAsesorAcademico.invalid && (firmaAsesorAcademico.dirty || firmaAsesorAcademico.touched)" class="error-message">
+                    El nombre del asesor académico para la firma es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="firmaJefeProgramaEducativo" class="form-label">Jefe de programa educativo (Nombre y Firma)</label>
+                  <input
+                    type="text"
+                    id="firmaJefeProgramaEducativo"
+                    name="firmaJefeProgramaEducativo"
+                    [(ngModel)]="formData.firmaJefeProgramaEducativo"
+                    required
+                    #firmaJefeProgramaEducativo="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="firmaJefeProgramaEducativo.invalid && (firmaJefeProgramaEducativo.dirty || firmaJefeProgramaEducativo.touched)" class="error-message">
+                    El nombre del jefe de programa educativo para la firma es requerido.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="firmaJefeDepartamentoPracticasEstadias" class="form-label">Jefe de departamento de prácticas y estadías (Nombre y Firma)</label>
+                  <input
+                    type="text"
+                    id="firmaJefeDepartamentoPracticasEstadias"
+                    name="firmaJefeDepartamentoPracticasEstadias"
+                    [(ngModel)]="formData.firmaJefeDepartamentoPracticasEstadias"
+                    required
+                    #firmaJefeDepartamentoPracticasEstadias="ngModel"
+                    placeholder="Nombre completo"
+                    class="custom-input"
+                  />
+                  <div *ngIf="firmaJefeDepartamentoPracticasEstadias.invalid && (firmaJefeDepartamentoPracticasEstadias.dirty || firmaJefeDepartamentoPracticasEstadias.touched)" class="error-message">
+                    El nombre del jefe de departamento de prácticas y estadías para la firma es requerido.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 8: Observaciones (opcional) -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-8')"
+          >
+            8. Observaciones (opcional)
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-8']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-8'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <div class="form-field full-width">
+                  <label for="observacionesGenerales" class="form-label">Observaciones generales</label>
+                  <textarea
+                    id="observacionesGenerales"
+                    name="observacionesGenerales"
+                    [(ngModel)]="formData.observacionesGenerales"
+                    class="custom-textarea"
+                  ></textarea>
+                </div>
+                <p class="text-muted full-width">
+                  Nota: Ver sección 5 en ESDVI01 (Reglamento de Estadías)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Apartado 9: Subir Documentos -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            (click)="toggleAccordion('item-9')"
+          >
+            9. Subir Documentos
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="accordion-icon"
+              [class.rotate-180]="accordionExpanded['item-9']"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div
+            class="accordion-content-wrapper"
+            [style.maxHeight]="accordionExpanded['item-9'] ? '1000px' : '0px'"
+          >
+            <div class="accordion-content">
+              <div class="grid-layout">
+                <p class="text-muted full-width">Carga de archivos tipo PDF o imagen.</p>
+                <div class="form-field">
+                  <label for="inePadreTutor" class="form-label">INE del padre o tutor</label>
+                  <input
+                    type="file"
+                    id="inePadreTutor"
+                    name="inePadreTutor"
+                    (change)="onFileSelected($event, 'inePadreTutor')"
+                    accept=".pdf,image/*"
+                    [disabled]="formData.opcionEstadia !== 'Foranea'"
+                    class="custom-input-file"
+                  />
+                  <!-- El mensaje de error se mostrará si formData.inePadreTutor es nulo después de un intento de envío y la opción es Foránea -->
+                  <div *ngIf="formData.opcionEstadia === 'Foranea' && !formData.inePadreTutor && internshipForm.submitted" class="error-message">
+                    El INE del padre o tutor es requerido para estadías foráneas.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="nssActivacion" class="form-label">NSS (activación)</label>
+                  <input
+                    type="file"
+                    id="nssActivacion"
+                    name="nssActivacion"
+                    (change)="onFileSelected($event, 'nssActivacion')"
+                    accept=".pdf,image/*"
+                    class="custom-input-file"
+                  />
+                  <!-- El mensaje de error se mostrará si formData.nssActivacion es nulo después de un intento de envío -->
+                  <div *ngIf="!formData.nssActivacion && internshipForm.submitted" class="error-message">
+                    La activación del NSS es requerida.
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="otrosDocumentos" class="form-label">Otros documentos relevantes (opcional)</label>
+                  <input
+                    type="file"
+                    id="otrosDocumentos"
+                    name="otrosDocumentos"
+                    (change)="onFileSelected($event, 'otrosDocumentos')"
+                    accept=".pdf,image/*"
+                    class="custom-input-file"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="submit-button"
+        >
+          Guardar Registro
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

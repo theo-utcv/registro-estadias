@@ -1,0 +1,46 @@
+<div class="content-wrapper">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner 
+    [config]="welcomeConfig"
+    [userName]="userName">
+  </app-welcome-banner>
+  
+  <div class="dashboard-grid">
+    <!-- Sección de Estadías Pendientes -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Estadías Pendientes de Revisión</h3>
+        <span class="badge pending">5</span>
+      </div>
+      <div class="card-content">
+        <p>Estadías que requieren tu revisión y aprobación</p>
+        <button class="btn-primary">Ver Pendientes</button>
+      </div>
+    </div>
+
+    <!-- Sección de Estadías en Revisión -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Estadías en Revisión</h3>
+        <span class="badge reviewing">3</span>
+      </div>
+      <div class="card-content">
+        <p>Estadías que estás revisando actualmente</p>
+        <button class="btn-primary">Continuar Revisión</button>
+      </div>
+    </div>
+
+    <!-- Sección de Estadías Aprobadas -->
+    <div class="dashboard-card">
+      <div class="card-header">
+        <h3>Estadías Aprobadas</h3>
+        <span class="badge approved">12</span>
+      </div>
+      <div class="card-content">
+        <p>Estadías que has aprobado este semestre</p>
+        <button class="btn-primary">Ver Aprobadas</button>
+      </div>
+    </div>
+
+  </div>
+</div> 

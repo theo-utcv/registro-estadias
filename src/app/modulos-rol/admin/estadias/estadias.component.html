@@ -1,0 +1,962 @@
+<div class="mis-estadias-page-wrapper">
+  <!-- Banner de bienvenida -->
+  <app-welcome-banner [config]="welcomeConfig"></app-welcome-banner>
+  
+  <div class="mis-estadias-container">
+    
+    <!-- Barra de búsqueda -->
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-input"
+        placeholder="Buscar por nombre, matrícula, carrera..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+      />
+      <div *ngIf="searchTerm" class="search-results-info">
+        {{ filteredEstadias.length }} resultado{{ filteredEstadias.length !== 1 ? 's' : '' }} encontrado{{ filteredEstadias.length !== 1 ? 's' : '' }}
+      </div>
+    </div>
+
+    <div *ngIf="filteredEstadias.length === 0" class="no-estadias-message">
+      <ng-container *ngIf="searchTerm; else noEstadias">
+        <p>No se encontraron estadías que coincidan con "{{ searchTerm }}"</p>
+        <p>Intenta con otros términos de búsqueda</p>
+      </ng-container>
+      <ng-template #noEstadias>
+        <p>Aún no hay estadías registradas.</p>
+      </ng-template>
+    </div>
+
+    <div *ngIf="filteredEstadias.length > 0" class="estadias-grid">
+      <div *ngFor="let estadia of filteredEstadias; let i = index" class="estadia-card">
+        <h2 class="card-title">{{ estadia.nombreEmpresa }}</h2>
+        <p class="card-year">Año de Registro: {{ getYear(estadia.fecha) }}</p>
+        
+        <div class="card-actions">
+          <button class="details-button" type="button" (click)="viewDetails(estadia)">
+            Ver Detalles
+          </button>
+          
+          <!-- Menú de tres puntos (oculto cuando cualquier modal esté abierto) -->
+          <div class="three-dots-menu" *ngIf="!isModalOpen && !isEditModalOpen">
+            <button class="three-dots-button" type="button" (click)="toggleMenu(i)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+                <circle cx="5" cy="12" r="1"></circle>
+              </svg>
+            </button>
+            
+            <div class="dropdown-menu" [class.show]="openMenuIndex === i">
+              <button class="dropdown-item edit-item" (click)="editEstadia(estadia)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Editar
+              </button>
+              <button class="dropdown-item delete-item" (click)="confirmDelete(i, estadia)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3,6 5,6 21,6"></polyline>
+                  <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalles (completo como el del alumno) -->
+  <div *ngIf="isModalOpen" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Detalles de la Estadía: {{ selectedEstadia?.nombreEmpresa }}</h3>
+        <button class="modal-close-button" (click)="closeModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- 1. Datos Generales de la Empresa -->
+        <div class="info-section">
+          <div class="section-title">1. Datos Generales de la Empresa</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Fecha</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fecha || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Razón Social</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.razonSocial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Domicilio</span>
+              <span class="details-value"><span class="details-value"><span class="value-box">{{ selectedEstadia?.domicilio || '—' }}</span></span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">C.P.</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.cp || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Municipio</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.municipio || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Estado</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.estado || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfonos</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonos || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Giro de Empresa</span>
+              <span class="details-value">
+                <span class="value-box">
+                  {{ selectedEstadia?.giroEmpresa || '—' }}
+                </span>
+              </span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.giroEmpresa === 'Otro'">
+              <span class="details-label">Giro (Especifique)</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.giroEmpresaOtro || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Tamaño de la Empresa</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tamanoEmpresa || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Tipo de Empresa</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoEmpresa || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Descripción del Proyecto -->
+        <div class="info-section">
+          <div class="section-title">2. Descripción del Proyecto</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nivel</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nivel || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Nombre del Programa Educativo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreProgramaEducativo || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Alias</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.alias || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Área</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.area || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Descripción Problemática</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.descripcionProblematica || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Alcance del Proyecto -->
+        <div class="info-section">
+          <div class="section-title">3. Alcance del Proyecto (opcional)</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Tipo de Alcance</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoAlcance || '—' }}</span></span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.tipoAlcance === 'Otro'">
+              <span class="details-label">Alcance (Especifique)</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.tipoAlcanceOtro || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Descripción del Producto</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.descripcionProducto || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Línea de Investigación</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.lineaInvestigacion || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Datos del Asesor Industrial -->
+        <div class="info-section">
+          <div class="section-title">4. Datos del Asesor Industrial</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nombre</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAsesorIndustrial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Cargo</span>
+              <span class="details-value"><span class="details-value"><span class="value-box">{{ selectedEstadia?.cargoAsesorIndustrial || '—' }}</span></span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfono</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonoAsesorIndustrial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAsesorIndustrial || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Compromisos del Alumno -->
+        <div class="info-section">
+          <div class="section-title">5. Compromisos del Alumno</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Opción de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.opcionEstadia || '—' }}</span></span>
+            </div>
+            <div class="details-item" *ngIf="selectedEstadia?.opcionEstadia === 'Foranea'">
+              <span class="details-label">Nombre y Firma del Tutor</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreFirmaTutor || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Nombre del Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAlumno || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Matrícula</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.matricula || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email del Alumno</span>
+              <span class="details-value"><span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAlumno || '—' }}</span></span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">NSS</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nss || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Número Celular</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.numeroCelular || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Campus</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.campus || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Sistema</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.sistema || '—' }}</span></span>
+            </div>
+            <div class="details-item full-row">
+              <span class="details-label">Horario del Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.horarioTrabajoAlumno || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha de Inicio de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaInicioEstadia || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha de Término de Estadía</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaTerminoEstadia || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Datos del Asesor Académico -->
+        <div class="info-section">
+          <div class="section-title">6. Datos del Asesor Académico</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Nombre</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.nombreAsesorAcademico || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Área de Adscripción</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.areaAdscripcion || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Cargo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.cargoAsesorAcademico || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Teléfono</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.telefonoAsesorAcademico || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Email</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.emailAsesorAcademico || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha Evaluación Parcial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaEvaluacionParcial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Fecha Evaluación Final</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.fechaEvaluacionFinal || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Forma Seguimiento Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.formaSeguimientoAlumno || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Días y Horarios de Comunicación</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.diasHorariosComunicacion || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Forma Comunicación Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.formaComunicacionAsesorIndustrial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Días y Horarios con Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.diasHorariosComunicacionAsesorIndustrial || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Firmas -->
+        <div class="info-section">
+          <div class="section-title">7. Firmas</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">Alumno</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAlumno || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Asesor Industrial</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAsesorIndustrial || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Asesor Académico</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaAsesorAcademico || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Jefe de Programa Educativo</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaJefeProgramaEducativo || '—' }}</span></span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Jefe Depto. Prácticas y Estadías</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.firmaJefeDepartamentoPracticasEstadias || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Observaciones -->
+        <div class="info-section">
+          <div class="section-title">8. Observaciones</div>
+          <div class="details-grid">
+            <div class="details-item full-row">
+              <span class="details-label">Observaciones Generales</span>
+              <span class="details-value"><span class="value-box">{{ selectedEstadia?.observacionesGenerales || '—' }}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Documentos -->
+        <div class="info-section">
+          <div class="section-title">9. Documentos</div>
+          <div class="details-grid">
+            <div class="details-item">
+              <span class="details-label">INE del Padre/Tutor</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.inePadreTutor as f; else noIne">{{ f?.name || 'Adjunto (en sesión)' }}</ng-container>
+                  <ng-template #noIne>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">NSS (Activación)</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.nssActivacion as f2; else noNss">{{ f2?.name || 'Adjunto (en sesión)' }}</ng-container>
+                  <ng-template #noNss>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+            <div class="details-item">
+              <span class="details-label">Otros Documentos</span>
+              <span class="details-value">
+                <span class="value-box">
+                  <ng-container *ngIf="selectedEstadia?.otrosDocumentos as f3; else noOtros">{{ f3?.name || 'Adjunto (en sesión)' }}</ng-container>
+                  <ng-template #noOtros>No disponible</ng-template>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+        <p class="modal-note"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="details-button" (click)="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+ 
+ <!-- ✅ Modal de Edición -->
+ <div *ngIf="isEditModalOpen" class="modal-overlay">
+   <div class="modal-content edit-modal">
+     <div class="modal-header">
+       <h3 class="modal-title">Editar Estadía: {{ editingEstadia?.nombreEmpresa }}</h3>
+       <button class="modal-close-button" (click)="closeEditModal()">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+           <path d="M18 6 6 18" />
+           <path d="m6 6 12 12" />
+         </svg>
+       </button>
+     </div>
+     
+     <div class="modal-body">
+       <!-- Formulario de Edición -->
+       <form class="edit-form">
+         <!-- 1. Datos Generales de la Empresa -->
+         <div class="info-section">
+           <div class="section-title">1. Datos Generales de la Empresa</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Fecha</span>
+               <input 
+                 type="date" 
+                 class="edit-input" 
+                 [value]="editForm.fecha || ''"
+                 (input)="onEditFormChange('fecha', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Razón Social</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.razonSocial || ''"
+                 (input)="onEditFormChange('razonSocial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Domicilio</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.domicilio || ''"
+                 (input)="onEditFormChange('domicilio', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">C.P.</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.cp || ''"
+                 (input)="onEditFormChange('cp', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Municipio</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.municipio || ''"
+                 (input)="onEditFormChange('municipio', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Estado</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.estado || ''"
+                 (input)="onEditFormChange('estado', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Teléfonos</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.telefonos || ''"
+                 (input)="onEditFormChange('telefonos', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Giro de Empresa</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.giroEmpresa || ''"
+                 (input)="onEditFormChange('giroEmpresa', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item" *ngIf="editForm.giroEmpresa === 'Otro'">
+               <span class="details-label">Giro (Especifique)</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.giroEmpresaOtro || ''"
+                 (input)="onEditFormChange('giroEmpresaOtro', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Tamaño de la Empresa</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.tamanoEmpresa || ''"
+                 (input)="onEditFormChange('tamanoEmpresa', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Tipo de Empresa</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.tipoEmpresa || ''"
+                 (input)="onEditFormChange('tipoEmpresa', $any($event.target).value)"
+               />
+             </div>
+           </div>
+         </div>
+         
+         <!-- 2. Descripción del Proyecto -->
+         <div class="info-section">
+           <div class="section-title">2. Descripción del Proyecto</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Nivel</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nivel || ''"
+                 (input)="onEditFormChange('nivel', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Nombre del Programa Educativo</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nombreProgramaEducativo || ''"
+                 (input)="onEditFormChange('nombreProgramaEducativo', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Alias</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.alias || ''"
+                 (input)="onEditFormChange('alias', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Área</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.area || ''"
+                 (input)="onEditFormChange('area', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item full-row">
+               <span class="details-label">Descripción Problemática</span>
+               <textarea 
+                 class="edit-textarea" 
+                 rows="3"
+                 [value]="editForm.descripcionProblematica || ''"
+                 (input)="onEditFormChange('descripcionProblematica', $any($event.target).value)"
+               ></textarea>
+             </div>
+           </div>
+         </div>
+         
+         <!-- 3. Alcance del Proyecto -->
+         <div class="info-section">
+           <div class="section-title">3. Alcance del Proyecto</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Tipo de Alcance</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.tipoAlcance || ''"
+                 (input)="onEditFormChange('tipoAlcance', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item" *ngIf="editForm.tipoAlcance === 'Otro'">
+               <span class="details-label">Alcance (Especifique)</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.tipoAlcanceOtro || ''"
+                 (input)="onEditFormChange('tipoAlcanceOtro', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item full-row">
+               <span class="details-label">Descripción del Producto</span>
+               <textarea 
+                 class="edit-textarea" 
+                 rows="3"
+                 [value]="editForm.descripcionProducto || ''"
+                 (input)="onEditFormChange('descripcionProducto', $any($event.target).value)"
+               ></textarea>
+             </div>
+             <div class="details-item full-row">
+               <span class="details-label">Línea de Investigación</span>
+               <textarea 
+                 class="edit-textarea" 
+                 rows="3"
+                 [value]="editForm.lineaInvestigacion || ''"
+                 (input)="onEditFormChange('lineaInvestigacion', $any($event.target).value)"
+               ></textarea>
+             </div>
+           </div>
+         </div>
+         
+         <!-- 4. Datos del Asesor Industrial -->
+         <div class="info-section">
+           <div class="section-title">4. Datos del Asesor Industrial</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Nombre</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nombreAsesorIndustrial || ''"
+                 (input)="onEditFormChange('nombreAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Cargo</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.cargoAsesorIndustrial || ''"
+                 (input)="onEditFormChange('cargoAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Teléfono</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.telefonoAsesorIndustrial || ''"
+                 (input)="onEditFormChange('telefonoAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Email</span>
+               <input 
+                 type="email" 
+                 class="edit-input" 
+                 [value]="editForm.emailAsesorIndustrial || ''"
+                 (input)="onEditFormChange('emailAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+           </div>
+         </div>
+         
+         <!-- 5. Compromisos del Alumno -->
+         <div class="info-section">
+           <div class="section-title">5. Compromisos del Alumno</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Opción de Estadía</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.opcionEstadia || ''"
+                 (input)="onEditFormChange('opcionEstadia', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item" *ngIf="editForm.opcionEstadia === 'Foranea'">
+               <span class="details-label">Nombre y Firma del Tutor</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nombreFirmaTutor || ''"
+                 (input)="onEditFormChange('nombreFirmaTutor', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Nombre del Alumno</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nombreAlumno || ''"
+                 (input)="onEditFormChange('nombreAlumno', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Matrícula</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.matricula || ''"
+                 (input)="onEditFormChange('matricula', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Email del Alumno</span>
+               <input 
+                 type="email" 
+                 class="edit-input" 
+                 [value]="editForm.emailAlumno || ''"
+                 (input)="onEditFormChange('emailAlumno', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">NSS</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nss || ''"
+                 (input)="onEditFormChange('nss', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Número Celular</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.numeroCelular || ''"
+                 (input)="onEditFormChange('numeroCelular', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Campus</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.campus || ''"
+                 (input)="onEditFormChange('campus', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Sistema</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.sistema || ''"
+                 (input)="onEditFormChange('sistema', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item full-row">
+               <span class="details-label">Horario del Alumno</span>
+               <textarea 
+                 class="edit-textarea" 
+                 rows="2"
+                 [value]="editForm.horarioTrabajoAlumno || ''"
+                 (input)="onEditFormChange('horarioTrabajoAlumno', $any($event.target).value)"
+               ></textarea>
+             </div>
+             <div class="details-item">
+               <span class="details-label">Fecha de Inicio de Estadía</span>
+               <input 
+                 type="date" 
+                 class="edit-input" 
+                 [value]="editForm.fechaInicioEstadia || ''"
+                 (input)="onEditFormChange('fechaInicioEstadia', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Fecha de Término de Estadía</span>
+               <input 
+                 type="date" 
+                 class="edit-input" 
+                 [value]="editForm.fechaTerminoEstadia || ''"
+                 (input)="onEditFormChange('fechaTerminoEstadia', $any($event.target).value)"
+               />
+             </div>
+           </div>
+         </div>
+         
+         <!-- 6. Datos del Asesor Académico -->
+         <div class="info-section">
+           <div class="section-title">6. Datos del Asesor Académico</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Nombre</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.nombreAsesorAcademico || ''"
+                 (input)="onEditFormChange('nombreAsesorAcademico', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Área de Adscripción</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.areaAdscripcion || ''"
+                 (input)="onEditFormChange('areaAdscripcion', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Cargo</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.cargoAsesorAcademico || ''"
+                 (input)="onEditFormChange('cargoAsesorAcademico', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Teléfono</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.telefonoAsesorAcademico || ''"
+                 (input)="onEditFormChange('telefonoAsesorAcademico', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Email</span>
+               <input 
+                 type="email" 
+                 class="edit-input" 
+                 [value]="editForm.emailAsesorAcademico || ''"
+                 (input)="onEditFormChange('emailAsesorAcademico', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Fecha Evaluación Parcial</span>
+               <input 
+                 type="date" 
+                 class="edit-input" 
+                 [value]="editForm.fechaEvaluacionParcial || ''"
+                 (input)="onEditFormChange('fechaEvaluacionParcial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Fecha Evaluación Final</span>
+               <input 
+                 type="date" 
+                 class="edit-input" 
+                 [value]="editForm.fechaEvaluacionFinal || ''"
+                 (input)="onEditFormChange('fechaEvaluacionFinal', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Forma Seguimiento Alumno</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.formaSeguimientoAlumno || ''"
+                 (input)="onEditFormChange('formaSeguimientoAlumno', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Días y Horarios de Comunicación</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.diasHorariosComunicacion || ''"
+                 (input)="onEditFormChange('diasHorariosComunicacion', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Forma Comunicación Asesor Industrial</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.formaComunicacionAsesorIndustrial || ''"
+                 (input)="onEditFormChange('formaComunicacionAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Días y Horarios con Asesor Industrial</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.diasHorariosComunicacionAsesorIndustrial || ''"
+                 (input)="onEditFormChange('diasHorariosComunicacionAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+           </div>
+         </div>
+         
+         <!-- 8. Observaciones -->
+         <div class="info-section">
+           <div class="section-title">8. Observaciones</div>
+           <div class="details-grid">
+             <div class="details-item full-row">
+               <span class="details-label">Observaciones Generales</span>
+               <textarea 
+                 class="edit-textarea" 
+                 rows="4"
+                 [value]="editForm.observacionesGenerales || ''"
+                 (input)="onEditFormChange('observacionesGenerales', $any($event.target).value)"
+               ></textarea>
+             </div>
+           </div>
+         </div>
+         
+         <!-- 9. Firmas -->
+         <div class="info-section">
+           <div class="section-title">9. Firmas</div>
+           <div class="details-grid">
+             <div class="details-item">
+               <span class="details-label">Alumno</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.firmaAlumno || ''"
+                 (input)="onEditFormChange('firmaAlumno', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Asesor Industrial</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.firmaAsesorIndustrial || ''"
+                 (input)="onEditFormChange('firmaAsesorIndustrial', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Asesor Académico</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.firmaAsesorAcademico || ''"
+                 (input)="onEditFormChange('firmaAsesorAcademico', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Jefe de Programa Educativo</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.firmaJefeProgramaEducativo || ''"
+                 (input)="onEditFormChange('firmaJefeProgramaEducativo', $any($event.target).value)"
+               />
+             </div>
+             <div class="details-item">
+               <span class="details-label">Jefe Depto. Prácticas y Estadías</span>
+               <input 
+                 type="text" 
+                 class="edit-input" 
+                 [value]="editForm.firmaJefeDepartamentoPracticasEstadias || ''"
+                 (input)="onEditFormChange('firmaJefeDepartamentoPracticasEstadias', $any($event.target).value)"
+               />
+             </div>
+           </div>
+         </div>
+       </form>
+     </div>
+     
+     <div class="modal-footer">
+       <button class="btn-secondary" (click)="closeEditModal()">Cancelar</button>
+       <button class="btn-primary" (click)="saveEstadia()">Guardar Cambios</button>
+     </div>
+   </div>
+ </div>
+</div>
